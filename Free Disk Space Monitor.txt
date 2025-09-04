@@ -1,0 +1,14 @@
+#!/bin/bash
+
+partition="/"
+
+while true; do
+  clear
+  echo "Disk Space Monitor for $partition"
+  echo "---------------------------------"
+  df -h "$partition" | awk 'NR==2 {print "Available space:", $4}'
+  sleep 60
+done
+
+
+Loom Link:  https://www.loom.com/share/f951f4ea2dec4450a12e19c5a0dc51ed?sid=dd16f585-b9ff-40b8-be47-f4dba6d3fc90

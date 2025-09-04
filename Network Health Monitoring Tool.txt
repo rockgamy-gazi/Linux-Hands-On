@@ -1,0 +1,17 @@
+#!/bin/bash
+
+# List of domains/IPs to ping
+hosts=("8.8.8.8" "1.1.1.1" "google.com" "example.com")
+log_file="network_health.log"
+
+while true; do
+  for host in "${hosts[@]}"; do
+    if ping -c 1 -W 1 "$host" > /dev/null; then
+      echo "$(date): $host is reachable" >> "$log_file"
+    else
+      echo "$(date): ❌ $host is UNREACHABLE" >> "$log_file"
+      echo "ALERT: $host is unreachable!" | mail -s "Ping Failure Alert" user@example.com
+    fi
+  done
+  sleep 60
+done

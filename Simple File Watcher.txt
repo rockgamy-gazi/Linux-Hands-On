@@ -1,0 +1,20 @@
+#!/bin/bash
+
+read -p "Enter path to the file to watch: " file
+
+if [ ! -f "$file" ]; then
+  echo "File not found."
+  exit 1
+fi
+
+echo "Watching file: $file"
+initial_time=$(stat -c %Y "$file")
+
+while true; do
+  current_time=$(stat -c %Y "$file")
+  if [ "$current_time" != "$initial_time" ]; then
+    echo "File has been modified at $(date)"
+    initial_time=$current_time
+  fi
+  sleep 2
+done

@@ -1,0 +1,19 @@
+#!/bin/bash
+
+read -p "Enter path to the file to monitor: " file
+
+if [ ! -f "$file" ]; then
+  echo "File does not exist."
+  exit 1
+fi
+
+last_modified=$(stat -c %Y "$file")
+
+while true; do
+  current_modified=$(stat -c %Y "$file")
+  if [ "$current_modified" != "$last_modified" ]; then
+    echo "File has been modified at $(date)."
+    last_modified=$current_modified
+  fi
+  sleep 2
+done

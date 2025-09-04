@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Example conversion rate (e.g., 1 USD = 83.5 INR)
+rate=83.5
+
+while true; do
+  read -p "Enter amount in USD (or type 'exit' to quit): " usd
+
+  if [[ "$usd" == "exit" ]]; then
+    echo "Goodbye!"
+    break
+  elif [[ "$usd" =~ ^[0-9]+(\.[0-9]+)?$ ]]; then
+    inr=$(echo "$usd * $rate" | bc)
+    echo "$usd USD = ₹$inr INR"
+  else
+    echo "Please enter a valid number."
+  fi
+done
+
+
+Loom Link:  https://www.loom.com/share/cda0f4547b054979b6b2df687660841a?sid=e1e48c72-259f-4823-90d9-c3ec509b2a61

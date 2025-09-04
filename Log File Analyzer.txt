@@ -1,0 +1,23 @@
+#!/bin/bash
+
+read -p "Enter path to the log file: " logfile
+
+if [ ! -f "$logfile" ]; then
+  echo "Log file not found."
+  exit 1
+fi
+
+echo "Analyzing log file: $logfile"
+
+# Top 5 IP addresses
+echo -e "\nTop 5 IP Addresses:"
+awk '{print $1}' "$logfile" | sort | uniq -c | sort -nr | head -5
+
+# Top 5 requested URLs
+echo -e "\nTop 5 Requested URLs:"
+awk -F\" '{print $2}' "$logfile" | awk '{print $2}' | sort | uniq -c | sort -nr | head -5
+
+# Count of 404 and 500 errors
+echo -e "\nHTTP Error Codes Count:"
+grep " 404 " "$logfile" | wc -l | xargs echo "404 errors:"
+grep " 500 " "$logfile" | wc -l | xargs echo "500 errors:"

@@ -1,0 +1,18 @@
+#!/bin/bash
+
+echo "User Audit Report"
+echo "------------------"
+
+# List all users
+echo -e "\nSystem Users:"
+cut -d: -f1 /etc/passwd
+
+# Last login for each user
+echo -e "\nLast Login Info:"
+lastlog
+
+# Find world-writable files in /etc and /var
+echo -e "\nWorld-Writable Files in /etc and /var:"
+find /etc /var -type f -perm -o=w 2>/dev/null
+
+Loom Link:  https://www.loom.com/share/75205a87f9774218a0ced45e84b59dc5?sid=72d528e9-e06b-49b6-8c50-432be12af24e

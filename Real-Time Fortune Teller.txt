@@ -1,0 +1,21 @@
+#!/bin/bash
+
+# Array of fortune messages
+fortunes=(
+  "You will have a great day!"
+  "Something unexpected will happen soon."
+  "A new opportunity is around the corner."
+  "Take a risk today — it will pay off."
+  "You’ll find clarity in silence."
+  "An old friend will reconnect with you."
+)
+
+while true; do
+  clear
+  index=$((RANDOM % ${#fortunes[@]}))
+  echo "🔮 Your Fortune: ${fortunes[$index]}"
+  sleep 5
+done
+
+
+Loom link:  https://www.loom.com/share/016b429f6f4d4e8d958856cac244fc52?sid=9ee52912-55ef-4bb8-8adc-5bdd7b8a3303

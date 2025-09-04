@@ -1,0 +1,30 @@
+#!/bin/bash
+
+echo "Type the path to the file (press ENTER to exit):"
+file_path=""
+
+while true; do
+  read -n 1 -s char
+
+  # Check if Enter is pressed
+  if [[ $char == $'\n' ]]; then
+    echo -e "\nExiting."
+    break
+  elif [[ $char == $'\x7f' ]]; then  # Backspace
+    file_path=${file_path%?}
+  else
+    file_path+=$char
+  fi
+
+  clear
+  echo "File path: $file_path"
+
+  if [[ -f "$file_path" ]]; then
+    du -sh "$file_path"
+  else
+    echo "Invalid file or does not exist."
+  fi
+done
+
+
+Loom Link:  https://www.loom.com/share/bb60a91977354003b29641ead1209b73?sid=b5d362fc-be20-4ad1-b831-0a2c4ab5a80f

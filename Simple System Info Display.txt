@@ -1,0 +1,15 @@
+#!/bin/bash
+
+while true; do
+  clear
+  echo "System Information:"
+  echo "-------------------"
+  echo "User: $(whoami)"
+  echo "Hostname: $(hostname)"
+  echo "OS Version: $(uname -r)"
+  echo "Date & Time: $(date)"
+  sleep 60
+done
+
+
+Loom link:  https://www.loom.com/share/aebaf00a50d7492ebaf3efe3f5b41be6?sid=2c7eab9d-be9c-40b9-ae6a-79fe48dc9e97

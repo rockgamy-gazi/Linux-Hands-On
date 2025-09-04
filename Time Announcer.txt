@@ -1,0 +1,24 @@
+#!/bin/bash
+
+# Set your name here
+name="Alice"
+
+while true; do
+  clear
+  current_time=$(date +"%A, %d %B %Y %I:%M %p")
+  
+  # Choose greeting based on the hour
+  hour=$(date +%H)
+  if [ "$hour" -lt 12 ]; then
+    greeting="Good morning"
+  elif [ "$hour" -lt 18 ]; then
+    greeting="Good afternoon"
+  else
+    greeting="Good evening"
+  fi
+
+  echo "$greeting, $name! It's $current_time."
+  sleep 60
+done
+
+Link:  https://www.loom.com/share/45f9b31bf7a5409db60a44a83b97dc58?t=80&sid=2308786a-7299-40ea-9bb2-71a5706ee75c

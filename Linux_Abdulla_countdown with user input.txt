@@ -1,0 +1,13 @@
+#!/bin/bash
+
+read -p "Enter countdown duration (in seconds): " duration
+
+while [ $duration -gt 0 ]; do
+  echo -ne "Time left: $duration seconds\r"
+  sleep 1
+  ((duration--))
+done
+
+echo -e "\nCountdown complete!"
+
+Loom Link:  https://www.loom.com/share/6019b401408043fda595e49815f1ca7c?sid=3306d32a-3b20-47c2-a193-3e22acf36dd6

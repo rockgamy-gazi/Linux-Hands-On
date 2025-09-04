@@ -1,0 +1,11 @@
+#!/bin/bash
+
+while true; do
+  clear
+  echo "System Uptime:"
+  uptime
+  sleep 5
+done
+
+
+Link:  https://www.loom.com/share/b14f09f7c30046b4943331b6bb4fd4cb?sid=ec870d1c-3bac-4001-8023-f5f2094323a8
